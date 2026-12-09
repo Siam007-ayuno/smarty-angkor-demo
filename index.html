@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel &amp; Tour With Smarty — Angkor Tuk-Tuk Tours, Siem Reap</title>
+<meta name="description" content="Private tuk-tuk tours of Angkor with Smarty, Siem Reap. Sunrise, small circuit and sunset — book direct, no middleman. Concept by ObsidianHQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0e2a22; --green2:#12362b; --cream:#f6efe3; --cream2:#efe4d0;
+  --gold:#c9a35c; --gold2:#e3c98d; --ink:#1c2420; --muted:#5c665f; --wa:#1faa55;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--gold)}
+.concept-bar{background:var(--green);color:var(--gold2);text-align:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;padding:8px 16px;font-weight:600}
+
+/* Nav */
+nav{position:absolute;top:34px;left:0;right:0;z-index:20}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{color:#fff;line-height:1.15}
+.brand .b1{font-family:'Fraunces',serif;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.brand .b2{font-family:'Fraunces',serif;font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.nav-links{display:none;gap:30px;color:#fff;font-size:.92rem;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--green);font-weight:700;
+  padding:13px 24px;border-radius:999px;border:0;cursor:pointer;font-size:.95rem;transition:transform .15s,background .15s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#178a44}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.75)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.nav .btn{padding:11px 20px}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,20,.45) 0%,rgba(10,26,20,0) 34%,rgba(10,26,20,.18) 55%,rgba(10,26,20,.82) 100%)}
+.hero-in{position:relative;z-index:2;padding:150px 0 56px;width:min(1160px,100% - 40px);margin-inline:auto}
+.hero h1{font-size:clamp(2.9rem,9vw,6.2rem);margin:14px 0 18px;max-width:11ch}
+.hero h1 em{color:var(--gold2)}
+.hero p.lead{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:34ch;color:#f3ecdd}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.rating-pill{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:var(--gold2);
+  border:1px solid rgba(201,163,92,.55);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.9rem;margin-top:26px}
+.rating-pill span{color:#fff;font-weight:500}
+
+/* Booking bar */
+.bookbar{position:relative;z-index:5;margin-top:-34px}
+.bookbar-card{background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(14,42,34,.22);
+  display:grid;grid-template-columns:1fr;gap:0;padding:10px}
+.bb-field{padding:12px 18px;border-bottom:1px solid #eee3cf}
+.bb-field label{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:#a07c3f;font-weight:700;margin-bottom:2px}
+.bb-field input,.bb-field select{border:0;outline:0;font:inherit;font-weight:600;font-size:1rem;width:100%;background:transparent;color:var(--ink)}
+.bookbar-card .btn{justify-content:center;margin:10px;border-radius:14px;padding:16px}
+
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(2rem,5.5vw,3.2rem);margin:12px 0 14px;color:var(--green)}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* Tours */
+.tours{display:grid;grid-template-columns:1fr;gap:26px}
+.tour{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 14px 40px rgba(14,42,34,.10);display:flex;flex-direction:column}
+.tour .ph{aspect-ratio:16/10;overflow:hidden}
+.tour .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tour:hover .ph img{transform:scale(1.05)}
+.tour .tx{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tour .tag{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#a07c3f;font-weight:700}
+.tour h3{font-size:1.65rem;color:var(--green)}
+.tour p{color:var(--muted);font-size:.98rem;flex:1}
+.tour .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.tour .price{font-size:.88rem;color:var(--muted);font-weight:600}
+.tour .ask{font-weight:700;color:var(--green);border-bottom:2px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+
+/* Why */
+.why{background:var(--green);color:var(--cream)}
+.why .sec-head h2{color:#fff}
+.why .sec-head p{color:#cfd8cf}
+.why-grid{display:grid;grid-template-columns:1fr;gap:34px}
+.why-item{border-top:1px solid rgba(201,163,92,.4);padding-top:22px}
+.why-item .num{font-family:'Fraunces',serif;color:var(--gold);font-size:1.1rem}
+.why-item h3{font-size:1.45rem;margin:8px 0;color:#fff}
+.why-item p{color:#cfd8cf;font-size:.98rem}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+.about-grid .ph{border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(14,42,34,.18)}
+.about-grid .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.about-tx h2{font-size:clamp(2rem,5.5vw,3rem);color:var(--green);margin:12px 0 16px}
+.about-tx p{color:var(--muted);margin-bottom:14px;font-size:1.02rem}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.stat{background:#fff;border:1px solid #eadfc8;border-radius:16px;padding:16px 20px;min-width:140px}
+.stat b{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--green);display:block;line-height:1.1}
+.stat span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gallery figure{border-radius:18px;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.gallery figure:first-child{grid-column:1/-1}
+.gallery figure:first-child img{aspect-ratio:16/8}
+
+/* Book */
+.book{background:var(--cream2)}
+.book-grid{display:grid;grid-template-columns:1fr;gap:36px}
+.book-form{background:#fff;border-radius:22px;padding:30px 26px;box-shadow:0 18px 46px rgba(14,42,34,.12)}
+.book-form h3{font-size:1.5rem;color:var(--green);margin-bottom:6px}
+.book-form .sub{color:var(--muted);font-size:.94rem;margin-bottom:20px}
+.f-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.f-field label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#a07c3f;font-weight:700;margin-bottom:6px}
+.f-field input,.f-field select,.f-field textarea{width:100%;border:1.5px solid #e4d7bd;border-radius:12px;padding:12px 14px;font:inherit;background:#fffdf8;color:var(--ink)}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.book-form .btn{width:100%;justify-content:center;padding:16px;margin-top:6px}
+.form-note{font-size:.85rem;color:var(--muted);margin-top:14px;text-align:center}
+#waPreview{display:none;background:#e9f7ee;border:1px solid #bfe6cd;border-radius:14px;padding:16px;margin-top:16px;font-size:.92rem;white-space:pre-wrap}
+.book-side h2{font-size:clamp(2rem,5.5vw,3rem);color:var(--green);margin:12px 0 16px}
+.book-side p{color:var(--muted);margin-bottom:14px}
+.book-side ul{list-style:none;margin-top:8px}
+.book-side li{padding:10px 0;border-bottom:1px solid #e0d2b2;font-weight:600;color:var(--green)}
+.book-side li span{color:var(--muted);font-weight:400}
+
+footer{background:var(--green);color:#cfd8cf;padding:52px 0 110px}
+.foot-in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-start}
+footer .brand .b1{color:#fff}
+footer p{font-size:.9rem;max-width:38ch;margin-top:10px}
+.concept-note{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-top:30px}
+
+/* Sticky mobile CTA */
+.sticky-cta{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:flex;gap:10px}
+.sticky-cta .btn{flex:1;justify-content:center;box-shadow:0 14px 34px rgba(14,42,34,.35);padding:16px}
+
+@media(min-width:760px){
+  .nav-links{display:flex}
+  .bookbar-card{grid-template-columns:1fr 1.2fr .8fr auto;align-items:center}
+  .bb-field{border-bottom:0;border-right:1px solid #eee3cf}
+  .bookbar-card .btn{margin:0 6px 0 14px;padding:16px 30px}
+  .tours{grid-template-columns:repeat(3,1fr)}
+  .why-grid{grid-template-columns:repeat(3,1fr)}
+  .about-grid{grid-template-columns:1.05fr 1fr}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gallery figure:first-child{grid-column:auto}
+  .gallery figure:first-child img{aspect-ratio:4/3}
+  .book-grid{grid-template-columns:1fr 1.1fr}
+  .f-row{grid-template-columns:1fr 1fr}
+  .sticky-cta{display:none}
+  footer{padding-bottom:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Concept design · ObsidianHQ</div>
+
+<header class="hero">
+  <div class="hero-bg"><img src="assets/hero.jpg" alt="Angkor Wat at sunrise, Siem Reap"></div>
+  <nav>
+    <div class="wrap nav-in">
+      <a class="brand" href="#">
+        <span class="b1">Travel &amp; Tour</span><br>
+        <span class="b2">With Smarty</span>
+      </a>
+      <div class="nav-links">
+        <a href="#tours">Tours</a>
+        <a href="#why">Why direct</a>
+        <a href="#about">About Smarty</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <a class="btn" href="#book">Book direct</a>
+    </div>
+  </nav>
+
+  <div class="hero-in">
+    <p class="eyebrow">Siem Reap · Cambodia</p>
+    <h1>Angkor at sunrise, <em>with Smarty.</em></h1>
+    <p class="lead">Private tuk-tuk tours, sunrise to sunset — booked direct with your driver, no middleman.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-wa" href="#book">Book on WhatsApp</a>
+      <a class="btn btn-ghost" href="#tours">See the tours</a>
+    </div>
+    <div><span class="rating-pill">★ 4.8 on Google <span>· hundreds of TripAdvisor reviews</span></span></div>
+  </div>
+</header>
+
+<div class="wrap bookbar">
+  <form class="bookbar-card" id="quickBook">
+    <div class="bb-field">
+      <label for="qbDate">Date</label>
+      <input type="date" id="qbDate">
+    </div>
+    <div class="bb-field">
+      <label for="qbTour">Tour</label>
+      <select id="qbTour">
+        <option>Angkor Sunrise</option>
+        <option>Small Circuit</option>
+        <option>Sunset Tour</option>
+        <option>Custom day</option>
+      </select>
+    </div>
+    <div class="bb-field">
+      <label for="qbGuests">Guests</label>
+      <select id="qbGuests">
+        <option>1</option><option selected>2</option><option>3</option><option>4</option>
+      </select>
+    </div>
+    <button class="btn btn-wa" type="submit">WhatsApp Smarty</button>
+  </form>
+</div>
+
+<section id="tours">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The tours</p>
+      <h2>Three ways to see Angkor</h2>
+      <p>Concept tours to start the conversation — Smarty confirms the route, timing and price with you directly before you book.</p>
+    </div>
+    <div class="tours">
+      <article class="tour">
+        <div class="ph"><img src="assets/hero.jpg" alt="Angkor Wat reflected at sunrise"></div>
+        <div class="tx">
+          <span class="tag">Most loved</span>
+          <h3>Angkor Sunrise</h3>
+          <p>Be at the reflecting pond before first light, then walk Angkor Wat while the crowds are still at breakfast.</p>
+          <div class="foot"><span class="price">Price — ask Smarty</span><a class="ask" href="#book" data-tour="Angkor Sunrise">Book this →</a></div>
+        </div>
+      </article>
+      <article class="tour">
+        <div class="ph"><img src="assets/bayon.jpg" alt="Stone faces of Bayon temple, Angkor Thom"></div>
+        <div class="tx">
+          <span class="tag">The classic</span>
+          <h3>Small Circuit</h3>
+          <p>Angkor Wat, the smiling faces of Bayon, Ta Prohm's tree roots and the quieter temples in between — one unhurried day.</p>
+          <div class="foot"><span class="price">Price — ask Smarty</span><a class="ask" href="#book" data-tour="Small Circuit">Book this →</a></div>
+        </div>
+      </article>
+      <article class="tour">
+        <div class="ph"><img src="assets/tuktuk.jpg" alt="Tuk-tuk on a red dirt road beside rice fields at golden hour"></div>
+        <div class="tx">
+          <span class="tag">Golden hour</span>
+          <h3>Sunset Tour</h3>
+          <p>End the day the slow way — countryside roads, rice fields and a temple silhouette as the light turns gold.</p>
+          <div class="foot"><span class="price">Price — ask Smarty</span><a class="ask" href="#book" data-tour="Sunset Tour">Book this →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Why book direct</p>
+      <h2>Your driver. Your day. No middleman.</h2>
+      <p>When you book through a platform, part of what you pay never reaches the person driving you. Booking direct changes that.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <span class="num">01</span>
+        <h3>Talk to Smarty himself</h3>
+        <p>One WhatsApp message and you are planning the day with the driver who will actually take you — not a call centre.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">02</span>
+        <h3>Your pace, your stops</h3>
+        <p>Stay longer where it moves you, skip what doesn't. A private tuk-tuk means the schedule bends around you.</p>
+      </div>
+      <div class="why-item">
+        <span class="num">03</span>
+        <h3>Fair for everyone</h3>
+        <p>No commission taken out of your booking. You get a local guide's full attention; Smarty keeps what he earns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="ph"><img src="assets/tuktuk.jpg" alt="Smarty's tuk-tuk beside Siem Reap rice fields"></div>
+    <div class="about-tx">
+      <p class="eyebrow">About Smarty</p>
+      <h2>The driver travellers keep recommending</h2>
+      <p>Smarty is a Siem Reap tuk-tuk driver who has spent years taking travellers around the temples of Angkor — early enough for sunrise, patient enough for the stories in between.</p>
+      <p>Hundreds of travellers have reviewed their days with him, and they keep saying the same thing: book Smarty, and the day takes care of itself.</p>
+      <div class="stats">
+        <div class="stat"><b>4.8 ★</b><span>Google rating</span></div>
+        <div class="stat"><b>Hundreds</b><span>of TripAdvisor reviews</span></div>
+        <div class="stat"><b>Direct</b><span>WhatsApp booking</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Gallery</p>
+      <h2>Angkor, the way you'll see it</h2>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/hero.jpg" alt="Angkor Wat at sunrise"></figure>
+      <figure><img src="assets/bayon.jpg" alt="Bayon temple stone faces"></figure>
+      <figure><img src="assets/taprohm.jpg" alt="Tree roots over Ta Prohm temple doorway"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <p class="eyebrow">Book direct</p>
+      <h2>Tell Smarty your date</h2>
+      <p>Send the form and it opens as a ready-made WhatsApp message to Smarty. He replies with availability, the route and the price — then you decide.</p>
+      <ul>
+        <li>Sunrise pickup <span>— timed so you never miss first light</span></li>
+        <li>Private tuk-tuk <span>— just you, up to 4 guests</span></li>
+        <li>Pay Smarty directly <span>— no platform, no commission</span></li>
+      </ul>
+    </div>
+    <form class="book-form" id="bookForm">
+      <h3>Request your tour</h3>
+      <p class="sub">Concept form — in the live site this sends straight to Smarty's WhatsApp.</p>
+      <div class="f-row">
+        <div class="f-field"><label for="fName">Your name</label><input id="fName" type="text" placeholder="e.g. Anna" autocomplete="name"></div>
+        <div class="f-field"><label for="fDate">Date</label><input id="fDate" type="date"></div>
+      </div>
+      <div class="f-row">
+        <div class="f-field"><label for="fTour">Tour</label>
+          <select id="fTour"><option>Angkor Sunrise</option><option>Small Circuit</option><option>Sunset Tour</option><option>Custom day</option></select>
+        </div>
+        <div class="f-field"><label for="fGuests">Guests</label>
+          <select id="fGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+        </div>
+      </div>
+      <div class="f-field" style="margin-bottom:14px"><label for="fMsg">Anything Smarty should know?</label>
+        <textarea id="fMsg" rows="3" placeholder="Hotel name, pickup time, temples you don't want to miss…"></textarea>
+      </div>
+      <button class="btn btn-wa" type="submit">Send to Smarty on WhatsApp</button>
+      <div id="waPreview" role="status"></div>
+      <p class="form-note">Prefer email? <a href="mailto:babybatmantuktukdriver@gmail.com" style="text-decoration:underline;font-weight:600">babybatmantuktukdriver@gmail.com</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <a class="brand" href="#"><span class="b1">Travel &amp; Tour</span><br><span class="b2">With Smarty</span></a>
+        <p>Private tuk-tuk tours of Angkor, Siem Reap — sunrise to sunset, booked direct.</p>
+      </div>
+      <div>
+        <p style="margin-top:0"><a href="#tours">Tours</a> · <a href="#about">About</a> · <a href="#book">Book direct</a></p>
+        <p>★ 4.8 on Google · hundreds of TripAdvisor reviews</p>
+      </div>
+    </div>
+    <p class="concept-note">Concept design by ObsidianHQ — tours, photos and details to be confirmed with Smarty</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-wa" href="#book">Book on WhatsApp</a>
+  <a class="btn" href="#tours" style="flex:.7">Tours</a>
+</div>
+
+<script>
+function buildMsg(name,date,tour,guests,extra){
+  var lines=["Hello Smarty! I would like to book a tuk-tuk tour."];
+  if(name) lines.push("Name: "+name);
+  lines.push("Tour: "+tour);
+  if(date) lines.push("Date: "+date);
+  lines.push("Guests: "+guests);
+  if(extra) lines.push(extra);
+  lines.push("Please confirm availability and price. Thank you!");
+  return lines.join("\n");
+}
+function showPreview(msg){
+  var box=document.getElementById('waPreview');
+  box.style.display='block';
+  box.textContent="Your WhatsApp message to Smarty:\n\n"+msg+"\n\n(In the live site, this button opens WhatsApp with the message ready to send.)";
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  showPreview(buildMsg(
+    document.getElementById('fName').value.trim(),
+    document.getElementById('fDate').value,
+    document.getElementById('fTour').value,
+    document.getElementById('fGuests').value,
+    document.getElementById('fMsg').value.trim()
+  ));
+});
+document.getElementById('quickBook').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('fDate').value=document.getElementById('qbDate').value;
+  document.getElementById('fTour').value=document.getElementById('qbTour').value;
+  document.getElementById('fGuests').value=document.getElementById('qbGuests').value;
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+  showPreview(buildMsg("",document.getElementById('qbDate').value,document.getElementById('qbTour').value,document.getElementById('qbGuests').value,""));
+});
+document.querySelectorAll('[data-tour]').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('fTour').value=a.getAttribute('data-tour');});
+});
+</script>
+</body>
+</html>
